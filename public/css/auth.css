@@ -1,0 +1,1520 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --c-primary: #30618C;
+  --c-primary-dark: #1E4A6E;
+  --c-primary-deep: #14324D;
+  --c-primary-light: #4A88C0;
+  --c-accent: #F2B705;
+  --c-accent-hover: #DF9F00;
+  --c-text-dark: #0F172A;
+  --c-text-body: #334155;
+  --c-text-muted: #64748B;
+  --c-border: #E2E8F0;
+  --c-input-bg: #F8FAFC;
+  --c-input-focus: #FFFFFF;
+  --font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+}
+
+html, body {
+  min-height: 100vh;
+  width: 100%;
+  font-family: var(--font-family);
+  background-color: #FFFFFF;
+  color: var(--c-text-dark);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ================================================================
+   SPLIT CONTAINER (FULL SCREEN 100VH) WITH DYNAMIC SLIDING
+   ================================================================ */
+.auth-split-wrapper {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  background-color: #FAFCFE;
+}
+
+.auth-split-wrapper.auth-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Desktop Geometry Locking & Slide Mechanism */
+@media (min-width: 861px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .auth-split-wrapper {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .auth-hero-side {
+    flex: 0 0 50% !important;
+    width: 50% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    position: relative !important;
+    top: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    filter: none !important;
+  }
+
+  .auth-form-side {
+    flex: 0 0 50% !important;
+    width: 50% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    position: relative !important;
+    top: 0 !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+  }
+
+  .auth-split-wrapper.auth-mode-register .auth-hero-side {
+    transform: translateX(100%);
+  }
+
+  .auth-split-wrapper.auth-mode-register .auth-hero-side::after {
+    right: auto;
+    left: 0;
+  }
+
+  .auth-split-wrapper.auth-mode-register .auth-form-side {
+    transform: translateX(-100%);
+  }
+
+  /* Slime Stretch Animation when switching mode - Pure GPU 60fps Linear Interpolation */
+  .auth-split-wrapper.dir-to-register .auth-hero-side {
+    animation: slimeStretchToRegister 0.82s linear forwards !important;
+    transform-origin: left center !important;
+    will-change: transform !important;
+    transition: none !important;
+  }
+
+  .auth-split-wrapper.dir-to-login .auth-hero-side {
+    animation: slimeStretchToLogin 0.82s linear forwards !important;
+    transform-origin: right center !important;
+    will-change: transform !important;
+    transition: none !important;
+  }
+
+  .auth-split-wrapper.dir-to-register .auth-hero-side::after,
+  .auth-split-wrapper.dir-to-login .auth-hero-side::after {
+    opacity: 0.15 !important;
+    transition: opacity 0.25s ease;
+  }
+}
+
+/* ----------------------------------------------------------------
+   LEFT HERO SIDE (BRAND GRADIENT & GLASS FEATURE PILLS)
+   ---------------------------------------------------------------- */
+.auth-hero-side {
+  flex: 0 0 50%;
+  width: 50%;
+  min-height: 100vh;
+  height: 100vh;
+  position: relative;
+  top: 0;
+  margin: 0;
+  background: linear-gradient(145deg, #0F253B 0%, #15385B 38%, #1E4A6E 78%, #255883 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 4.5vh, 56px) clamp(28px, 4.2vw, 64px);
+  overflow: hidden;
+  color: #FFFFFF;
+  z-index: 10;
+  filter: none !important;
+  transition: transform 0.82s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+/* Luminous Dividing Beam on the Edge */
+.auth-hero-side::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent 0%, rgba(242, 183, 5, 0.6) 25%, rgba(56, 189, 248, 0.8) 70%, transparent 100%);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+  z-index: 20;
+  opacity: 0.85;
+  pointer-events: none;
+  transition: right 0.82s ease, left 0.82s ease;
+}
+
+/* Ambient Glowing Blurred Orbs with Living Organic Float Animation */
+.hero-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.65;
+  will-change: transform;
+  transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero-orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -100px;
+  background: radial-gradient(circle, rgba(74, 136, 192, 0.8) 0%, rgba(30, 74, 110, 0.25) 60%, transparent 100%);
+  animation: floatOrb1 14s ease-in-out infinite alternate;
+}
+
+.hero-orb-2 {
+  width: 500px;
+  height: 500px;
+  bottom: -100px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(242, 183, 5, 0.42) 0%, rgba(30, 74, 110, 0.15) 65%, transparent 100%);
+  animation: floatOrb2 16s ease-in-out infinite alternate;
+}
+
+.hero-orb-3 {
+  width: 360px;
+  height: 360px;
+  top: 35%;
+  right: 8%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, transparent 70%);
+  animation: floatOrb3 12s ease-in-out infinite alternate;
+}
+
+@keyframes floatOrb1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(45px, -35px) scale(1.12); }
+}
+
+@keyframes floatOrb2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-35px, 40px) scale(1.15); }
+}
+
+@keyframes floatOrb3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, 30px) scale(0.92); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  max-width: 540px;
+}
+
+/* Brand Logo */
+.hero-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  width: fit-content;
+}
+
+.hero-brand-logo {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero-brand-logo svg {
+  width: 24px;
+  height: 24px;
+}
+
+.hero-brand-name {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #FFFFFF;
+}
+
+.hero-brand-name span {
+  color: var(--c-accent);
+}
+
+/* Main Hero Typography & Stage */
+/* ================================================================
+   HERO WATERFALL MOTION DESIGN (TOP-TO-BOTTOM EXIT & ENTRANCE)
+   ================================================================ */
+.hero-body-stage {
+  position: relative;
+  width: 100%;
+  min-height: clamp(320px, 46vh, 440px);
+  margin: clamp(10px, 2.5vh, 32px) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.hero-body-panel {
+  width: 100%;
+}
+
+.hero-body-login {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-body-register {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.auth-split-wrapper.auth-mode-register .hero-body-login {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.auth-split-wrapper.auth-mode-register .hero-body-register {
+  position: relative;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Static Resting States (When not actively transitioning) */
+.hero-anim-item {
+  will-change: transform, opacity, filter;
+  transition: transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1), opacity 0.4s ease, filter 0.4s ease;
+}
+
+.auth-split-wrapper:not(.auth-mode-register) .hero-body-login .hero-anim-item {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.auth-split-wrapper:not(.auth-mode-register) .hero-body-register .hero-anim-item {
+  transform: translateY(-30px);
+  opacity: 0;
+  filter: blur(4px);
+}
+
+.auth-split-wrapper.auth-mode-register .hero-body-register .hero-anim-item {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+}
+
+.auth-split-wrapper.auth-mode-register .hero-body-login .hero-anim-item {
+  transform: translateY(30px);
+  opacity: 0;
+  filter: blur(4px);
+}
+
+/* ================================================================
+   DYNAMIC WATERFALL KEYFRAMES WITH OPTICAL MOTION BLUR
+   Applies directional motion blur ONLY to the inner content
+   (The blue container itself stays solidly anchored without moving)
+   ================================================================ */
+
+/* Content Exiting: drops downward smoothly with directional motion blur */
+@keyframes exitDownWaterfall {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+  50% {
+    transform: translateY(16px);
+    opacity: 0.6;
+    filter: blur(3px);
+  }
+  100% {
+    transform: translateY(32px);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+/* Content Entering: drops in from above with deceleration blur resolving sharp */
+@keyframes enterDownWaterfall {
+  0% {
+    transform: translateY(-32px);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  65% {
+    transform: translateY(2px);
+    opacity: 0.92;
+    filter: blur(1.5px);
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* ----------------------------------------------------------------
+   1. WHEN SWITCHING TO REGISTER (Login exits down, Register enters down)
+   ---------------------------------------------------------------- */
+/* Outgoing Login: drops down from top to bottom in cascading waterfall order */
+.auth-split-wrapper.dir-to-register .hero-body-login .hero-anim-1 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.00s forwards; }
+.auth-split-wrapper.dir-to-register .hero-body-login .hero-anim-2 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.05s forwards; }
+.auth-split-wrapper.dir-to-register .hero-body-login .hero-anim-3 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.10s forwards; }
+.auth-split-wrapper.dir-to-register .hero-body-login .hero-anim-4 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.15s forwards; }
+.auth-split-wrapper.dir-to-register .hero-body-login .hero-anim-5 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.20s forwards; }
+
+/* Incoming Register: enters from above from top to bottom in cascading waterfall order */
+.auth-split-wrapper.dir-to-register .hero-body-register .hero-anim-1 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.35s both; }
+.auth-split-wrapper.dir-to-register .hero-body-register .hero-anim-2 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.42s both; }
+.auth-split-wrapper.dir-to-register .hero-body-register .hero-anim-3 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.49s both; }
+.auth-split-wrapper.dir-to-register .hero-body-register .hero-anim-4 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.56s both; }
+
+/* ----------------------------------------------------------------
+   2. WHEN SWITCHING TO LOGIN (Register exits down, Login enters down)
+   ---------------------------------------------------------------- */
+/* Outgoing Register: drops down from top to bottom in cascading waterfall order */
+.auth-split-wrapper.dir-to-login .hero-body-register .hero-anim-1 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.00s forwards; }
+.auth-split-wrapper.dir-to-login .hero-body-register .hero-anim-2 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.05s forwards; }
+.auth-split-wrapper.dir-to-login .hero-body-register .hero-anim-3 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.10s forwards; }
+.auth-split-wrapper.dir-to-login .hero-body-register .hero-anim-4 { animation: exitDownWaterfall 0.28s cubic-bezier(0.55, 0, 1, 0.45) 0.15s forwards; }
+
+/* Incoming Login: enters from above from top to bottom in cascading waterfall order */
+.auth-split-wrapper.dir-to-login .hero-body-login .hero-anim-1 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.35s both; }
+.auth-split-wrapper.dir-to-login .hero-body-login .hero-anim-2 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.42s both; }
+.auth-split-wrapper.dir-to-login .hero-body-login .hero-anim-3 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.49s both; }
+.auth-split-wrapper.dir-to-login .hero-body-login .hero-anim-4 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.56s both; }
+.auth-split-wrapper.dir-to-login .hero-body-login .hero-anim-5 { animation: enterDownWaterfall 0.48s cubic-bezier(0.34, 1.25, 0.64, 1) 0.63s both; }
+
+/* ================================================================
+   SLIME ELASTIC SQUASH & STRETCH ANIMATIONS (DESKTOP)
+   Pure GPU Composited 60fps Curves (Smooth Continuous Velocity)
+   ================================================================ */
+@keyframes slimeStretchToRegister {
+  0% { transform: translate3d(0.0%, 0, 0) scaleX(1.000); }
+  5% { transform: translate3d(0.0%, 0, 0) scaleX(1.002); }
+  10% { transform: translate3d(0.1%, 0, 0) scaleX(1.009); }
+  15% { transform: translate3d(0.4%, 0, 0) scaleX(1.024); }
+  20% { transform: translate3d(1.1%, 0, 0) scaleX(1.047); }
+  25% { transform: translate3d(2.5%, 0, 0) scaleX(1.077); }
+  30% { transform: translate3d(4.9%, 0, 0) scaleX(1.114); }
+  35% { transform: translate3d(8.6%, 0, 0) scaleX(1.156); }
+  40% { transform: translate3d(14.0%, 0, 0) scaleX(1.202); }
+  45% { transform: translate3d(21.5%, 0, 0) scaleX(1.246); }
+  50% { transform: translate3d(31.6%, 0, 0) scaleX(1.257); }
+  55% { transform: translate3d(44.9%, 0, 0) scaleX(1.229); }
+  60% { transform: translate3d(60.1%, 0, 0) scaleX(1.172); }
+  65% { transform: translate3d(72.7%, 0, 0) scaleX(1.121); }
+  70% { transform: translate3d(82.4%, 0, 0) scaleX(1.080); }
+  75% { transform: translate3d(89.6%, 0, 0) scaleX(1.048); }
+  80% { transform: translate3d(94.6%, 0, 0) scaleX(1.026); }
+  85% { transform: translate3d(97.7%, 0, 0) scaleX(1.011); }
+  90% { transform: translate3d(99.3%, 0, 0) scaleX(1.003); }
+  95% { transform: translate3d(99.9%, 0, 0) scaleX(1.000); }
+  100% { transform: translate3d(100.0%, 0, 0) scaleX(1.000); }
+}
+
+@keyframes slimeStretchToLogin {
+  0% { transform: translate3d(100.0%, 0, 0) scaleX(1.000); }
+  5% { transform: translate3d(100.0%, 0, 0) scaleX(1.002); }
+  10% { transform: translate3d(99.9%, 0, 0) scaleX(1.009); }
+  15% { transform: translate3d(99.6%, 0, 0) scaleX(1.024); }
+  20% { transform: translate3d(98.9%, 0, 0) scaleX(1.047); }
+  25% { transform: translate3d(97.5%, 0, 0) scaleX(1.077); }
+  30% { transform: translate3d(95.1%, 0, 0) scaleX(1.114); }
+  35% { transform: translate3d(91.4%, 0, 0) scaleX(1.156); }
+  40% { transform: translate3d(86.0%, 0, 0) scaleX(1.202); }
+  45% { transform: translate3d(78.5%, 0, 0) scaleX(1.246); }
+  50% { transform: translate3d(68.4%, 0, 0) scaleX(1.257); }
+  55% { transform: translate3d(55.1%, 0, 0) scaleX(1.229); }
+  60% { transform: translate3d(39.9%, 0, 0) scaleX(1.172); }
+  65% { transform: translate3d(27.3%, 0, 0) scaleX(1.121); }
+  70% { transform: translate3d(17.6%, 0, 0) scaleX(1.080); }
+  75% { transform: translate3d(10.4%, 0, 0) scaleX(1.048); }
+  80% { transform: translate3d(5.4%, 0, 0) scaleX(1.026); }
+  85% { transform: translate3d(2.3%, 0, 0) scaleX(1.011); }
+  90% { transform: translate3d(0.7%, 0, 0) scaleX(1.003); }
+  95% { transform: translate3d(0.1%, 0, 0) scaleX(1.000); }
+  100% { transform: translate3d(0.0%, 0, 0) scaleX(1.000); }
+}
+
+.hero-body {
+  margin: 0;
+}
+
+.hero-headline {
+  font-size: clamp(26px, 2.7vw, 44px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -1px;
+  color: #FFFFFF;
+  margin-bottom: clamp(8px, 1.6vh, 16px);
+}
+
+.hero-headline span.highlight {
+  background: linear-gradient(120deg, #F2B705 0%, #FFD359 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-description {
+  font-size: clamp(13px, 1.05vw, 15.5px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 400;
+  max-width: 480px;
+}
+
+/* Glassmorphism Feature Pills (like Attensys reference) */
+.hero-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3vh, 14px);
+  margin-top: clamp(14px, 2.2vh, 30px);
+}
+
+.hero-feature-pill {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 1.2vw, 16px);
+  padding: clamp(8px, 1.2vh, 13px) clamp(12px, 1.4vw, 18px);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  position: relative;
+  transition: background 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.hero-feature-pill:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateX(6px) scale(1.015);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2), 0 0 15px rgba(255, 255, 255, 0.08);
+}
+
+.pill-icon-box {
+  width: clamp(34px, 4.2vh, 42px);
+  height: clamp(34px, 4.2vh, 42px);
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+.pill-icon-box svg {
+  width: clamp(18px, 2.2vh, 22px);
+  height: clamp(18px, 2.2vh, 22px);
+}
+
+.pill-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pill-title {
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.2px;
+}
+
+.pill-subtitle {
+  font-size: clamp(11.5px, 0.9vw, 12.8px);
+  color: rgba(255, 255, 255, 0.68);
+  line-height: 1.35;
+}
+
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38BDF8;
+  box-shadow: 0 0 10px #38BDF8;
+  flex-shrink: 0;
+}
+
+.hero-footer-note {
+  font-size: clamp(11.5px, 0.9vw, 13px);
+  color: rgba(255, 255, 255, 0.5);
+  margin-top: clamp(12px, 2vh, 24px);
+}
+
+/* ----------------------------------------------------------------
+   RIGHT FORM SIDE (CLEAN, ELEVATED & MODERN)
+   ---------------------------------------------------------------- */
+.auth-form-side {
+  flex: 0 0 50%;
+  width: 50%;
+  min-height: 100vh;
+  background-color: #FAFCFE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(24px, 4vh, 48px) clamp(20px, 3vw, 40px);
+  position: relative;
+  z-index: 5;
+  overflow-y: auto;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+
+/* Card Stage & Animated Switching with CSS Grid Stacking (Stable Height, Zero Vertical Jumps) */
+.auth-card-stage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: grid;
+  grid-template-areas: "cardStage";
+  align-items: center;
+  justify-items: center;
+  margin: auto;
+}
+
+.auth-form-card {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: clamp(28px, 3.8vh, 38px) clamp(24px, 3vw, 34px);
+  box-shadow: 
+    0 20px 50px -12px rgba(15, 37, 59, 0.10),
+    0 4px 16px rgba(15, 37, 59, 0.04),
+    0 0 0 1px rgba(226, 232, 240, 0.8);
+  border: none;
+  position: relative;
+  grid-area: cardStage;
+  transition: opacity 0.42s cubic-bezier(0.4, 0, 0.2, 1), 
+              transform 0.58s cubic-bezier(0.34, 1.25, 0.64, 1),
+              filter 0.42s ease,
+              visibility 0.42s ease;
+  will-change: opacity, transform, filter;
+  backdrop-filter: blur(10px);
+}
+
+.auth-card-login {
+  max-width: 440px;
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.auth-card-register {
+  max-width: 480px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(40px, 0, 0) scale(0.96);
+  filter: blur(3px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.auth-split-wrapper.auth-mode-register .auth-card-login {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-40px, 0, 0) scale(0.96);
+  filter: blur(3px);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.auth-split-wrapper.auth-mode-register .auth-card-register {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* ================================================================
+   HORIZONTAL CARD SWITCHING WITH DIRECTIONAL MOTION BLUR
+   Pure X-axis GPU translate3d with lightweight motion blur
+   ================================================================ */
+
+/* Card Exiting Left with Horizontal Motion Blur */
+@keyframes cardExitLeftBlur {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+  50% {
+    transform: translate3d(-20px, 0, 0);
+    opacity: 0.55;
+    filter: blur(1.5px);
+  }
+  100% {
+    transform: translate3d(-45px, 0, 0);
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+/* Card Entering from Right with Horizontal Motion Blur settling sharp */
+@keyframes cardEnterRightBlur {
+  0% {
+    transform: translate3d(45px, 0, 0);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  65% {
+    transform: translate3d(-2px, 0, 0);
+    opacity: 0.95;
+    filter: blur(1px);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Card Exiting Right with Horizontal Motion Blur */
+@keyframes cardExitRightBlur {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+  50% {
+    transform: translate3d(20px, 0, 0);
+    opacity: 0.55;
+    filter: blur(1.5px);
+  }
+  100% {
+    transform: translate3d(45px, 0, 0);
+    opacity: 0;
+    filter: blur(3px);
+  }
+}
+
+/* Card Entering from Left with Horizontal Motion Blur settling sharp */
+@keyframes cardEnterLeftBlur {
+  0% {
+    transform: translate3d(-45px, 0, 0);
+    opacity: 0;
+    filter: blur(3px);
+  }
+  65% {
+    transform: translate3d(2px, 0, 0);
+    opacity: 0.95;
+    filter: blur(1px);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* Trigger Dynamic Motion Blur on Form Switch */
+.auth-split-wrapper.dir-to-register .auth-card-login {
+  animation: cardExitLeftBlur 0.32s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.auth-split-wrapper.dir-to-register .auth-card-register {
+  animation: cardEnterRightBlur 0.58s cubic-bezier(0.34, 1.25, 0.64, 1) 0.28s both;
+}
+
+.auth-split-wrapper.dir-to-login .auth-card-register {
+  animation: cardExitRightBlur 0.32s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+.auth-split-wrapper.dir-to-login .auth-card-login {
+  animation: cardEnterLeftBlur 0.58s cubic-bezier(0.34, 1.25, 0.64, 1) 0.28s both;
+}
+
+/* Card Top Navigation Row (Back Link) */
+.card-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 22px;
+}
+
+.card-brand-badge,
+.mobile-brand-pill {
+  display: none !important;
+}
+
+/* Top Back Link inside Form Card */
+.form-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-muted);
+  text-decoration: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+}
+
+.form-back-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--c-text-muted);
+  stroke-width: 2.2;
+  transition: transform 0.2s ease, stroke 0.2s ease;
+}
+
+.form-back-btn:hover {
+  background: transparent;
+  color: var(--c-primary);
+}
+
+.form-back-btn:hover svg {
+  stroke: var(--c-primary);
+  transform: translateX(-3px);
+}
+
+/* Form Header */
+.form-header-box {
+  margin-bottom: 18px;
+}
+
+.form-main-title {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--c-text-dark);
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
+.form-sub-title {
+  font-size: 13px;
+  color: var(--c-text-muted);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Form Fields */
+.modern-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-body);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon-start {
+  position: absolute;
+  left: 15px;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+
+.input-icon-start svg {
+  width: 19px;
+  height: 19px;
+}
+
+.modern-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px 0 44px;
+  font-size: 14.5px;
+  font-family: var(--font-family);
+  color: var(--c-text-dark);
+  background-color: var(--c-input-bg);
+  border: 1.5px solid var(--c-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.modern-input.has-right-toggle {
+  padding-right: 44px;
+}
+
+/* Sembunyikan ikon mata / clear bawaan browser (Microsoft Edge, IE, Chrome) agar tidak dobel */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear,
+input::-ms-reveal,
+input::-ms-clear {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+input[type="password"]::-webkit-contacts-auto-fill-button,
+input[type="password"]::-webkit-credentials-auto-fill-button {
+  visibility: hidden !important;
+  display: none !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+}
+
+.modern-input::placeholder {
+  color: #94A3B8;
+  font-weight: 400;
+}
+
+.modern-input:focus {
+  background-color: var(--c-input-focus);
+  border-color: var(--c-primary);
+  box-shadow: 0 0 0 4px rgba(48, 97, 140, 0.12);
+}
+
+select.modern-input {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+select.modern-input:invalid,
+select.modern-input.placeholder-active,
+select.modern-input option[value=""] {
+  color: #94A3B8;
+}
+
+select.modern-input option:not([value=""]) {
+  color: var(--c-text-dark);
+}
+
+.btn-eye-toggle {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  color: #94A3B8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.btn-eye-toggle:hover {
+  color: var(--c-text-body);
+}
+
+.btn-eye-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Two Columns Grid for Register */
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Remember & Forgot Password row */
+.form-options-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13.5px;
+  margin-top: -2px;
+}
+
+.remember-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--c-text-body);
+  cursor: pointer;
+  font-weight: 500;
+  user-select: none;
+}
+
+.remember-checkbox input[type="checkbox"] {
+  accent-color: var(--c-primary);
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.forgot-password-link {
+  color: var(--c-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: var(--c-primary-dark);
+  text-decoration: underline;
+}
+
+/* Submit Action Button (Modern Golden Yellow with Gradient) */
+.btn-modern-primary {
+  width: 100%;
+  height: 48px;
+  margin-top: 6px;
+  background: linear-gradient(135deg, #F2B705 0%, #E5A300 100%);
+  border: none;
+  border-radius: var(--radius-md);
+  color: #11263C;
+  font-family: var(--font-family);
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(242, 183, 5, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-modern-primary:hover {
+  background: linear-gradient(135deg, #FFC51A 0%, #EBA900 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(242, 183, 5, 0.42);
+}
+
+.btn-modern-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(242, 183, 5, 0.25);
+}
+
+/* Switch Page Text (Daftar / Masuk) with Interactive Chip */
+.auth-bottom-switch {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--c-text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-switch-auth {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--c-primary);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 4px 12px;
+  border-radius: 9px;
+  background: rgba(48, 97, 140, 0.07);
+  border: 1px solid rgba(48, 97, 140, 0.14);
+  transition: all 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+  cursor: pointer;
+}
+
+.btn-switch-auth:hover {
+  background: rgba(48, 97, 140, 0.14);
+  color: var(--c-primary-dark);
+  transform: translateY(-1px) scale(1.03);
+  box-shadow: 0 4px 12px rgba(48, 97, 140, 0.12);
+}
+
+.btn-switch-auth svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  transition: transform 0.25s ease;
+}
+
+.btn-switch-auth:hover svg {
+  transform: translateX(3px);
+}
+
+/* Back to Home Link below card */
+.bottom-back-home {
+  text-align: center;
+  margin-top: 18px;
+}
+
+.bottom-back-home a {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.bottom-back-home a:hover {
+  color: var(--c-text-body);
+}
+
+
+
+/* ================================================================
+   RESPONSIVE DESIGN (TABLETS & MOBILE SMARTPHONES)
+   Dioptimalkan khusus untuk layar ponsel (HP) agar cepat & elegan
+   ================================================================ */
+@media (max-width: 1024px) {
+  .auth-hero-side {
+    padding: 40px 32px;
+  }
+  .auth-form-side {
+    padding: 36px 24px;
+  }
+  .auth-form-card {
+    padding: 36px 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  html, body {
+    height: auto !important;
+    overflow-y: auto !important;
+  }
+
+  .auth-split-wrapper,
+  .auth-split-wrapper.auth-mode-register,
+  .auth-split-wrapper.auth-reverse {
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    height: auto !important;
+    background-color: #F8FAFC !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    padding: 24px 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Hilangkan card biru di mode mobile sesuai permintaan */
+  .auth-hero-side,
+  .auth-split-wrapper.auth-mode-register .auth-hero-side {
+    display: none !important;
+  }
+
+  /* Brand Pill khusus mobile di dalam kartu form */
+  .mobile-brand-pill {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--c-primary-dark);
+    letter-spacing: -0.3px;
+  }
+  .mobile-brand-pill img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+  .mobile-brand-pill span span {
+    color: var(--c-accent);
+  }
+
+  /* Form Container on Mobile */
+  .auth-form-side,
+  .auth-split-wrapper.auth-mode-register .auth-form-side {
+    transform: none !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    min-height: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 5 !important;
+    overflow: visible !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .auth-card-stage {
+    width: 100% !important;
+    max-width: 440px !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin: 0 !important;
+  }
+
+  /* Form Card: Clearly defined Card Shape with 4 rounded corners & elevation */
+  .auth-form-card {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 440px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(226, 232, 240, 0.9) !important;
+    border-radius: 20px !important;
+    padding: 26px 22px 24px 22px !important;
+    box-shadow: 0 12px 32px -6px rgba(15, 37, 59, 0.08), 0 2px 10px rgba(15, 37, 59, 0.03) !important;
+    margin: 0 !important;
+    position: relative !important;
+    z-index: 6 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Di HP: Pergantian form Masuk & Buat Akun instan tanpa animasi perpindahan */
+  .auth-split-wrapper:not(.auth-mode-register) .auth-card-login {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .auth-split-wrapper:not(.auth-mode-register) .auth-card-register {
+    display: none !important;
+  }
+  .auth-split-wrapper.auth-mode-register .auth-card-login {
+    display: none !important;
+  }
+  .auth-split-wrapper.auth-mode-register .auth-card-register {
+    display: flex !important;
+    flex-direction: column !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .card-top-nav {
+    width: 100% !important;
+    margin-bottom: 14px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
+  .form-header-box {
+    width: 100% !important;
+    margin-bottom: 16px !important;
+    display: block !important;
+  }
+
+  .form-main-title {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.3px !important;
+  }
+
+  .form-sub-title {
+    font-size: 13px !important;
+    margin-top: 3px !important;
+    line-height: 1.35 !important;
+    color: var(--c-text-muted);
+  }
+
+  /* Form compact layout without excessive vertical gaps */
+  .modern-auth-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 13px !important;
+    width: 100% !important;
+  }
+
+  .input-field-group {
+    width: 100% !important;
+    gap: 4px !important;
+  }
+
+  .input-label {
+    font-size: 13px !important;
+    font-weight: 600;
+    color: var(--c-text-body);
+    line-height: 1.2;
+  }
+
+  /* Inputs on Mobile: font-size 15px with compact 44px height */
+  .modern-input {
+    font-size: 15px !important;
+    height: 44px !important;
+    border-radius: 11px !important;
+    padding: 0 14px 0 40px !important;
+  }
+
+  .input-icon-start {
+    left: 13px !important;
+  }
+
+  .input-icon-start svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
+  /* Two Column Grid collapsed on phone */
+  .field-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 13px !important;
+  }
+
+  .modern-auth-form .btn-modern-primary {
+    width: 100% !important;
+    height: 46px !important;
+    font-size: 14.5px !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    margin-top: 6px !important;
+    box-shadow: 0 6px 16px rgba(242, 183, 5, 0.3) !important;
+  }
+
+  .btn-modern-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-eye-toggle {
+    width: 42px !important;
+    height: 42px !important;
+    right: 2px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: manipulation;
+  }
+
+  .form-options-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px !important;
+    margin-top: 0 !important;
+    line-height: 1.2;
+  }
+
+  .remember-checkbox span {
+    font-size: 12.5px !important;
+  }
+
+  .forgot-password-link {
+    font-size: 12.5px !important;
+    white-space: nowrap;
+  }
+
+  .auth-bottom-switch {
+    width: 100% !important;
+    display: block !important;
+    margin-top: 14px !important;
+    margin-bottom: 2px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+    line-height: 1.35 !important;
+  }
+
+  .form-back-btn {
+    margin-bottom: 0;
+    font-size: 13px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    color: var(--c-text-muted);
+  }
+
+  .form-back-btn svg {
+    width: 15px !important;
+    height: 15px !important;
+    stroke: var(--c-text-muted);
+    stroke-width: 2.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-split-wrapper,
+  .auth-split-wrapper.auth-mode-register,
+  .auth-split-wrapper.auth-reverse {
+    padding: 16px 12px !important;
+  }
+
+  .auth-hero-side {
+    display: none !important;
+  }
+
+  .auth-form-side {
+    padding: 0 !important;
+  }
+
+  .auth-form-card {
+    padding: 22px 18px 20px 18px !important;
+    border-radius: 18px !important;
+    margin: 0 !important;
+  }
+
+  .form-main-title {
+    font-size: 20px !important;
+  }
+
+  .form-sub-title {
+    font-size: 12px !important;
+    margin-top: 2px !important;
+  }
+
+  .modern-auth-form {
+    gap: 12px !important;
+  }
+
+  .input-field-group {
+    gap: 4px !important;
+  }
+
+  .modern-input {
+    height: 44px !important;
+    font-size: 14.5px !important;
+    border-radius: 10px !important;
+  }
+
+  .modern-auth-form .btn-modern-primary {
+    height: 46px !important;
+    font-size: 14.5px !important;
+  }
+
+  .form-options-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* ----------------------------------------------------------------
+   VALIDATION ERROR STATES & FEEDBACK
+   ---------------------------------------------------------------- */
+.modern-input.is-invalid {
+  border-color: #E53E3E !important;
+  background-color: #FFF5F5 !important;
+}
+
+.modern-input.is-invalid:focus {
+  border-color: #C53030 !important;
+  box-shadow: 0 0 0 3px rgba(229, 62, 62, 0.18) !important;
+}
+
+.input-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #DC2626;
+  margin-top: 4px;
+}
+
+.input-error-msg svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.auth-error-alert {
+  background: #FEF2F2;
+  border: 1.5px solid #FCA5A5;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.08);
+}
+
